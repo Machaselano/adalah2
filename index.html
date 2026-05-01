@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Untuk Kamu ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #ff9a9e, #fad0c4);
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+            color: white;
+        }
+
+        .container {
+            margin-top: 100px;
+        }
+
+        h1 {
+            font-size: 50px;
+        }
+
+        p {
+            font-size: 20px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            margin: 10px;
+            cursor: pointer;
+        }
+
+        .yes {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .no {
+            background-color: #f44336;
+            color: white;
+            position: absolute;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Hai Kamu ❤️</h1>
+    <p>Aku mau jujur sesuatu...</p>
+    <p>Aku suka kamu 😳</p>
+    <p>Mau gak jadi pacarku?</p>
+
+    <button class="yes" onclick="jawabYa()">Mau 💖</button>
+    <button class="no" onmouseover="lari()">Gamau 😢</button>
+</div>
+
+<script>
+    function jawabYa() {
+        document.body.innerHTML = "<h1>YEEAAAY ❤️❤️❤️</h1><p>Sekarang kamu milikku 😆</p>";
+    }
+
+    function lari() {
+        const btn = document.querySelector('.no');
+        btn.style.top = Math.random() * window.innerHeight + 'px';
+        btn.style.left = Math.random() * window.innerWidth + 'px';
+    }
+</script>
+
+</body>
+</html>
