@@ -1,66 +1,87 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <title>Untuk Kamu ❤️</title>
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            background: linear-gradient(to right, #ff9a9e, #fad0c4);
-            font-family: 'Segoe UI', sans-serif;
-            text-align: center;
-            color: white;
-        }
+<meta charset="UTF-8">
+<title>Untuk Kamu ❤️</title>
 
-        .container {
-            margin-top: 100px;
-        }
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        font-family: 'Segoe UI', sans-serif;
+        background: black;
+        color: white;
+        text-align: center;
+    }
 
-        h1 {
-            font-size: 50px;
-        }
+    h1 {
+        margin-top: 100px;
+        font-size: 50px;
+    }
 
-        p {
-            font-size: 20px;
-        }
+    p {
+        font-size: 20px;
+    }
 
-        button {
-            padding: 15px 30px;
-            font-size: 18px;
-            border: none;
-            border-radius: 10px;
-            margin: 10px;
-            cursor: pointer;
-        }
+    button {
+        padding: 15px 30px;
+        font-size: 18px;
+        border: none;
+        border-radius: 10px;
+        margin: 10px;
+        cursor: pointer;
+    }
 
-        .yes {
-            background-color: #4CAF50;
-            color: white;
-        }
+    .yes {
+        background: #ff4d6d;
+        color: white;
+    }
 
-        .no {
-            background-color: #f44336;
-            color: white;
-            position: absolute;
-        }
-    </style>
+    .no {
+        background: gray;
+        position: absolute;
+        color: white;
+    }
+
+    .heart {
+        position: absolute;
+        color: red;
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        0% {transform: translateY(-10px);}
+        100% {transform: translateY(100vh);}
+    }
+</style>
 </head>
+
 <body>
 
-<div class="container">
-    <h1>Hai Kamu ❤️</h1>
-    <p>Aku mau jujur sesuatu...</p>
-    <p>Aku suka kamu 😳</p>
-    <p>Mau gak jadi pacarku?</p>
+<h1 id="judul">Hai Kamu ❤️</h1>
+<p id="pesan">Aku ada sesuatu buat kamu...</p>
 
-    <button class="yes" onclick="jawabYa()">Mau 💖</button>
-    <button class="no" onmouseover="lari()">Gamau 😢</button>
-</div>
+<button class="yes" onclick="jawabYa()">Mau 💖</button>
+<button class="no" onmouseover="lari()">Gamau 😢</button>
+
+<audio id="musik" autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
 
 <script>
+    // Ganti nama di sini
+    const nama = prompt("Keysaaa 😏:");
+
+    document.getElementById("judul").innerHTML = "Hai " + nama + " ❤️";
+    document.getElementById("pesan").innerHTML = "Aku suka kamu sejak lama... 😳";
+
     function jawabYa() {
-        document.body.innerHTML = "<h1>YEEAAAY ❤️❤️❤️</h1><p>Sekarang kamu milikku 😆</p>";
+        document.body.innerHTML = `
+            <h1>YEEAAAY ❤️</h1>
+            <p>Sekarang ${nama} resmi jadi milikku 😆💖</p>
+            <h2>I LOVE YOU ❤️❤️❤️</h2>
+        `;
     }
 
     function lari() {
@@ -68,6 +89,24 @@
         btn.style.top = Math.random() * window.innerHeight + 'px';
         btn.style.left = Math.random() * window.innerWidth + 'px';
     }
+
+    // Animasi love jatuh
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.fontSize = Math.random() * 20 + 10 + "px";
+        heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }
+
+    setInterval(createHeart, 300);
 </script>
 
 </body>
